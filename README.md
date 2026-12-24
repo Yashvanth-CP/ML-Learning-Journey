@@ -82,7 +82,6 @@ Python · NumPy · Pandas · Matplotlib · Scikit-learn · SciPy
 
 ## 🔗 Useful Links
 
-- [DeepLearning.AI](https://www.deeplearning.ai)
 - [Scikit-learn](https://scikit-learn.org)
 - [NumPy Docs](https://numpy.org/doc/)
 
