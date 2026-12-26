@@ -1,3 +1,12 @@
+"""
+CNN Step by Step (NumPy only)
+Run:  python cnn_step_by_step.py
+
+Shapes used everywhere:
+  A_prev : (m, n_H_prev, n_W_prev, n_C_prev)   m images, height, width, channels
+  W      : (f, f, n_C_prev, n_C)               n_C filters, each f x f x n_C_prev
+  b      : (1, 1, 1, n_C)                      one bias per filter
+"""
 import numpy as np
 
 
@@ -91,3 +100,40 @@ def pool_forward(A_prev, hparameters, mode="max"):
 
     cache = (A_prev, hparameters)
     return A, cache
+
+
+# ---------------------------------------------------------------
+# TESTS
+# ---------------------------------------------------------------
+if __name__ == "__main__":
+    np.random.seed(1)
+
+    # Step 1
+    x = np.random.randn(4, 3, 3, 2)
+    x_pad = zero_pad(x, 2)
+    print("zero_pad shape:", x_pad.shape, "(expected (4, 7, 7, 2))")
+    assert x_pad.shape == (4, 7, 7, 2)
+
+    # Step 2 - your hand example: patch [[1,2],[3,4]], W [[1,1],[0,0]], b=1 -> 4
+    patch = np.array([[1, 2], [3, 4]]).reshape(2, 2, 1)
+    Wt = np.array([[1, 1], [0, 0]]).reshape(2, 2, 1)
+    bt = np.array([[[1]]])
+    print("conv_single_step:", conv_single_step(patch, Wt, bt), "(expected 4)")
+    assert conv_single_step(patch, Wt, bt) == 4
+
+    # Step 3
+    A_prev = np.random.randn(2, 5, 7, 4)
+    W = np.random.randn(3, 3, 4, 8)
+    b = np.random.randn(1, 1, 1, 8)
+    Z, _ = conv_forward(A_prev, W, b, {"pad": 1, "stride": 2})
+    print("conv_forward shape:", Z.shape, "(expected (2, 3, 4, 8))")
+    assert Z.shape == (2, 3, 4, 8)
+
+    # Step 4
+    A_prev = np.random.randn(2, 5, 5, 3)
+    A, _ = pool_forward(A_prev, {"stride": 1, "f": 3}, mode="max")
+    print("max pool shape:", A.shape, "(expected (2, 3, 3, 3))")
+    A, _ = pool_forward(A_prev, {"stride": 2, "f": 3}, mode="average")
+    print("avg pool shape:", A.shape, "(expected (2, 2, 2, 3))")
+
+    print("\nAll checks passed")
