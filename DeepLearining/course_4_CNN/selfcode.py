@@ -73,3 +73,4 @@ with torch.no_grad():
 
 
 print("accuracy : ", correct/ len(test_data) * 100)
+
