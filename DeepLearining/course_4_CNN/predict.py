@@ -6,7 +6,14 @@ from cnn_mnsit import build_model
 
 MODEL_PATH = "mnsit_cnn.pth"
 
-
+def load_model():
+    if not os.path.exists(MODEL_PATH):
+        raise SystemExit("mnist_cnn.pth not found. Run cnn_mnist_v2.py first.")
+    model = build_model()  # same layers, random weights
+    state = torch.load(MODEL_PATH, map_location="cpu", weights_only=True)
+    model.load_state_dict(state)  # put the trained weights in
+    model.eval()  # testing mode for BatchNorm and Dropout
+    return model
 # 2. PREDICT one image
 def predict(model, image):
     batch = image.unsqueeze(0)  # [1,28,28] -> [1,1,28,28]
